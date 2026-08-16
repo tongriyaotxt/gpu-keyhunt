@@ -1,10 +1,14 @@
 # gpu-keyhunt
 
+[![selftest](https://github.com/tongriyaotxt/gpu-keyhunt/actions/workflows/selftest.yml/badge.svg)](https://github.com/tongriyaotxt/gpu-keyhunt/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **GPU-accelerated Bitcoin private-key collision search in pure Python — 107 million keys/second on a gaming laptop, checking a 50-million-address funded database on the fly.**
 
 Educational/research implementation of the full pipeline — private key → k·G → HASH160 → binary search against a local database of every funded Bitcoin address — written as a single readable Python + CUDA-C (CuPy NVRTC) codebase. No compiled binaries, no build system: the CUDA kernels live as source strings and are JIT-compiled at runtime.
 
 ## Measured performance
+
+![benchmark](docs/benchmark.png)
 
 RTX 5070 Ti Laptop, sustained 20 s load, default settings:
 
