@@ -1,0 +1,20 @@
+name: selftest
+
+on: [push, pull_request]
+
+jobs:
+  cpu-selftest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: keyhunt offline selftest (BIP-44/49/84/86 vectors, state, CSV)
+        run: python keyhunt.py --selftest
+      # GPU kernels (gpu_hunt.py) require a CUDA device; run `python gpu_hunt.py --selftest`
+      # on any NVIDIA machine to validate them.
